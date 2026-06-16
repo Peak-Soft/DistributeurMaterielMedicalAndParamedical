@@ -1,76 +1,90 @@
 using DentalManager.Application.Common.Behaviors;
-using DentalManager.Application.Common.Interfaces;
 using DentalManager.Application.Features.Patients;
-using DentalManager.Domain.Interfaces;
+using DentalManager.Infrastructure;
 using DentalManager.Infrastructure.Data;
-using DentalManager.Infrastructure.Repositories;
-using DentalManager.Infrastructure.Services;
+using DentalManager.Infrastructure.Seeds;
 using FluentValidation;
 using Mapster;
 using MapsterMapper;
+using MediatR;
 using Microsoft.EntityFrameworkCore;
+using Serilog;
 
-var builder = WebApplication.CreateBuilder(args);
+// === Serilog EARLY (before anything else) ===
+Log.Logger = new LoggerConfiguration()
+    .MinimumLevel.Information()
+    .WriteTo.Console(outputTemplate: "[{Timestamp:HH:mm:ss} {Level:u3}] {Message:lj}{NewLine}{Exception}")
+    .CreateBootstrapLogger();
 
-// Database - register DbContext with interface
-builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseNpgsql("Host=localhost;Database=dentalmanager;Username=postgres;Password=password"));
-builder.Services.AddScoped<IApplicationDbContext>(provider => 
-    provider.GetRequiredService<ApplicationDbContext>());
-
-// Mapster
-var config = TypeAdapterConfig.GlobalSettings;
-config.Scan(typeof(CreatePatientCommand).Assembly);
-builder.Services.AddSingleton(config);
-builder.Services.AddScoped<IMapper, Mapper>();
-
-// MediatR
-var assembly = typeof(CreatePatientCommand).Assembly;
-builder.Services.AddMediatR(cfg =>
+try
 {
-    cfg.RegisterServicesFromAssembly(assembly);
-    cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
-    cfg.AddOpenBehavior(typeof(LoggingBehavior<,>));
-    cfg.AddOpenBehavior(typeof(UnhandledExceptionBehavior<,>));
-});
+    Log.Information("Starting DentalManager application");
 
-// Validation
-builder.Services.AddValidatorsFromAssemblyContaining<CreatePatientCommandValidator>();
+    var builder = WebApplication.CreateBuilder(args);
 
-// Repositories
-builder.Services.AddScoped<IPatientRepository, PatientRepository>();
+    // === Serilog with full config ===
+    builder.Host.ConfigureSerilog(builder.Configuration);
 
-// Services
-builder.Services.AddHttpContextAccessor();
-builder.Services.AddScoped<ICurrentUserService, CurrentUserService>();
-builder.Services.AddScoped<ICurrentTenantService, CurrentTenantService>();
-builder.Services.AddScoped<IDateTimeService, DateTimeService>();
+    // === Infrastructure DI ===
+    builder.Services.AddInfrastructure(builder.Configuration);
 
-// Blazor
-builder.Services.AddRazorComponents().AddInteractiveServerComponents();
-builder.Services.AddServerSideBlazor();
+    // === Mapster ===
+    var config = TypeAdapterConfig.GlobalSettings;
+    config.Scan(typeof(CreatePatientCommand).Assembly);
+    builder.Services.AddSingleton(config);
+    builder.Services.AddScoped<IMapper, Mapper>();
 
-// Razor Pages
-builder.Services.AddControllers();
-builder.Services.AddRazorPages();
+    // === MediatR ===
+    var assembly = typeof(CreatePatientCommand).Assembly;
+    builder.Services.AddMediatR(cfg =>
+    {
+        cfg.RegisterServicesFromAssembly(assembly);
+        cfg.AddOpenBehavior(typeof(ValidationBehavior<,>));
+        cfg.AddOpenBehavior(typeof(LoggingBehavior<,>));
+        cfg.AddOpenBehavior(typeof(UnhandledExceptionBehavior<,>));
+    });
 
-var app = builder.Build();
+    // === Validation ===
+    builder.Services.AddValidatorsFromAssemblyContaining<CreatePatientCommandValidator>();
 
-if (app.Environment.IsDevelopment())
-{
-    app.UseDeveloperExceptionPage();
-}
-else
-{
-    app.UseExceptionHandler("/Error");
+    // === Blazor + MVC ===
+    builder.Services.AddRazorComponents().AddInteractiveServerComponents();
+    builder.Services.AddServerSideBlazor();
+    builder.Services.AddControllers();
+    builder.Services.AddRazorPages();
+
+    var app = builder.Build();
+
+    // === Auto-migrate / seed ===
+    using (var scope = app.Services.CreateScope())
+    {
+        var seeder = scope.ServiceProvider.GetRequiredService<IDataSeeder>();
+        await seeder.EnsureDatabaseCreatedAsync();
+        await seeder.SeedAsync();
+    }
+
+    // === HTTP pipeline ===
+    if (app.Environment.IsDevelopment())
+        app.UseDeveloperExceptionPage();
+    else
+        app.UseExceptionHandler("/Error");
+
     app.UseHsts();
+    app.UseStaticFiles();
+    app.UseRouting();
+    app.MapRazorPages();
+    app.MapControllers();
+    app.MapBlazorHub();
+    app.MapFallbackToPage("/_Host");
+
+    Log.Information("DentalManager started successfully");
+    app.Run();
 }
-
-app.UseStaticFiles();
-app.UseRouting();
-app.MapRazorPages();
-app.MapControllers();
-app.MapBlazorHub();
-app.MapFallbackToPage("/_Host");
-
-app.Run();
+catch (Exception ex)
+{
+    Log.Fatal(ex, "Application terminated unexpectedly");
+}
+finally
+{
+    Log.CloseAndFlush();
+}

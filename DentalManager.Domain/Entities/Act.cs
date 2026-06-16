@@ -5,6 +5,7 @@ public class Act : BaseEntity, ISoftDeletable
     public string Code { get; set; } = null!;
     public string Name { get; set; } = null!;
     public Guid CategoryId { get; set; }
+    public Guid? ConsultationId { get; set; }
     public decimal DefaultPrice { get; set; }
     public decimal VatRate { get; set; } = 0.20m;
     public string? Description { get; set; }
@@ -19,6 +20,7 @@ public class Act : BaseEntity, ISoftDeletable
 
     // Navigation
     public ActCategory Category { get; set; } = null!;
+    public Consultation? Consultation { get; set; }
     public ICollection<InvoiceLine> InvoiceLines { get; set; } = new List<InvoiceLine>();
 }
 

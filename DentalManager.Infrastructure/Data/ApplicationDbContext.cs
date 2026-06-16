@@ -52,22 +52,7 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
-        
-        // Configure User entity
-        modelBuilder.Entity<User>(entity =>
-        {
-            entity.ToTable("Users");
-            entity.HasKey(e => e.Id);
-            entity.Property(e => e.Username).IsRequired().HasMaxLength(100);
-            entity.HasIndex(e => e.Username).IsUnique();
-            entity.Property(e => e.FirstName).IsRequired().HasMaxLength(100);
-            entity.Property(e => e.LastName).IsRequired().HasMaxLength(100);
-            entity.Property(e => e.Email).IsRequired().HasMaxLength(256);
-            entity.HasIndex(e => e.Email).IsUnique();
-            entity.Property(e => e.PasswordHash).HasMaxLength(500);
-            entity.HasQueryFilter(e => !e.IsDeleted);
-        });
-        
+
         // Global query filters for soft delete and multi-tenant
         foreach (var entityType in modelBuilder.Model.GetEntityTypes())
         {
@@ -79,7 +64,7 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
                 var lambda = Expression.Lambda(comparison, parameter);
                 modelBuilder.Entity(entityType.ClrType).HasQueryFilter(lambda);
             }
-            
+
             if (typeof(ITenantEntity).IsAssignableFrom(entityType.ClrType))
             {
                 var tenantIdParam = Expression.Parameter(entityType.ClrType, "e");
@@ -90,7 +75,7 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
                 modelBuilder.Entity(entityType.ClrType).HasQueryFilter(tenantLambda);
             }
         }
-        
+
         base.OnModelCreating(modelBuilder);
     }
     

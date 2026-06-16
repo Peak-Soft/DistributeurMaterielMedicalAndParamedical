@@ -32,6 +32,7 @@ public class StockItem : BaseEntity, ISoftDeletable
     public StockCategory Category { get; set; } = null!;
     public ICollection<StockBatch> Batches { get; set; } = new List<StockBatch>();
     public ICollection<StockMovement> Movements { get; set; } = new List<StockMovement>();
+    public ICollection<InvoiceLine> InvoiceLines { get; set; } = new List<InvoiceLine>();
 }
 
 public class StockBatch : BaseEntity, ISoftDeletable

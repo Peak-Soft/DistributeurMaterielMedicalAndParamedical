@@ -1,6 +1,6 @@
 namespace DentalManager.Domain.Entities;
 
-public class Counter : BaseEntity
+public class Counter : BaseEntity, ITenantEntity
 {
     public string Type { get; set; } = null!;
     public string Prefix { get; set; } = null!;
@@ -9,4 +9,5 @@ public class Counter : BaseEntity
     public bool ResetAnnually { get; set; }
     public int Year { get; set; }
     public DateTime? LastUsedAt { get; set; }
+    public Guid TenantId { get; set; }
 }
