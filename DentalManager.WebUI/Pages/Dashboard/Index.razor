@@ -1,0 +1,233 @@
+@page "/"
+
+<div>
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Tableau de bord</h1>
+            <p class="page-subtitle">Vue d'ensemble de votre cabinet — @(DateTime.Now.ToString("dddd d MMMM yyyy", new System.Globalization.CultureInfo("fr-FR")))</p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+            <select class="form-control form-select" style="width:auto;min-width:160px;">
+                <option>Cette semaine</option>
+                <option>Ce mois</option>
+                <option selected>Cette année</option>
+            </select>
+            <a href="/patients/nouveau" class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                Nouveau patient
+            </a>
+        </div>
+    </div>
+
+    <!-- STAT CARDS -->
+    <div class="stat-cards">
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div class="stat-card-icon blue">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+                <span class="stat-card-trend up">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m18 15-6-6-6 6"/></svg>
+                    +12%
+                </span>
+            </div>
+            <div class="stat-card-value">1,247</div>
+            <div class="stat-card-label">Patients total</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div class="stat-card-icon green">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                </div>
+                <span class="stat-card-trend up">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m18 15-6-6-6 6"/></svg>
+                    +5
+                </span>
+            </div>
+            <div class="stat-card-value">38</div>
+            <div class="stat-card-label">Rendez-vous aujourd'hui</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div class="stat-card-icon orange">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                </div>
+                <span class="stat-card-trend up">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m18 15-6-6-6 6"/></svg>
+                    +8%
+                </span>
+            </div>
+            <div class="stat-card-value">24 850 €</div>
+            <div class="stat-card-label">Ventes du mois</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div class="stat-card-icon red">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                </div>
+                <span class="badge badge-orange">Alerte</span>
+            </div>
+            <div class="stat-card-value">7</div>
+            <div class="stat-card-label">Articles en rupture</div>
+        </div>
+    </div>
+
+    <!-- CHARTS + ACTIVITY -->
+    <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <div class="card-title">Ventes mensuelles</div>
+                    <div class="card-subtitle">Évolution des revenus — 2026</div>
+                </div>
+                <button class="btn btn-ghost btn-sm">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 21v-2a4 4 0 0 0-3-3.87"/><path d="M3.6 9h16.8"/><path d="M3.6 15h16.8"/><path d="M11.5 3a17 17 0 0 0 0 18"/><path d="M12.5 3a17 17 0 0 1 0 18"/></svg>
+                    Exporter
+                </button>
+            </div>
+            <div class="card-body">
+                <div class="chart-placeholder">
+                    📊 Graphique des ventes mensuelles<br/>
+                    <small style="color:var(--text-muted)">Chart.js intégré — à remplacer par données réelles</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <div class="card-title">Activité récente</div>
+                    <div class="card-subtitle">10 dernières actions</div>
+                </div>
+            </div>
+            <div class="card-body" style="padding:0;">
+                <div style="display:flex;flex-direction:column;">
+                    @foreach (var activity in activities)
+                    {
+                        <div style="display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--border);">
+                            <div class="avatar avatar-sm" style="background:@activity.AvatarBg;color:@activity.AvatarColor;">@activity.Initials</div>
+                            <div style="flex:1;min-width:0;">
+                                <div style="font-size:13px;font-weight:600;color:var(--text-primary);">@activity.Text</div>
+                                <div style="font-size:12px;color:var(--text-muted);">@activity.Time</div>
+                            </div>
+                            <span class="badge badge-@activity.BadgeColor">@activity.Badge</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UPCOMING APPOINTMENTS + STOCK ALERTS -->
+    <div class="grid-2">
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <div class="card-title">Rendez-vous du jour</div>
+                    <div class="card-subtitle">38 prévus — 12 terminés</div>
+                </div>
+                <a href="/rendez-vous" class="btn btn-secondary btn-sm">Voir tout</a>
+            </div>
+            <div class="card-body" style="padding:0;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Heure</th>
+                            <th>Acte</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var appt in todayAppointments)
+                        {
+                            <tr>
+                                <td>
+                                    <div style="display:flex;align-items:center;gap:10px;">
+                                        <div class="avatar avatar-sm" style="background:var(--primary-light);color:var(--primary);">@appt.Initials</div>
+                                        <div>
+                                            <div style="font-weight:600;font-size:13px;">@appt.Patient</div>
+                                            <div style="font-size:11px;color:var(--text-muted);">@appt.Phone</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td style="font-weight:600;">@appt.Time</td>
+                                <td>@appt.Act</td>
+                                <td><span class="badge badge-@appt.StatusColor">@appt.Status</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <div class="card-title">Alertes de stock</div>
+                    <div class="card-subtitle">7 articles nécessitent une commande</div>
+                </div>
+                <a href="/stock" class="btn btn-secondary btn-sm">Voir stock</a>
+            </div>
+            <div class="card-body" style="padding:0;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Article</th>
+                            <th>Stock actuel</th>
+                            <th>Seuil min.</th>
+                            <th>Statut</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in stockAlerts)
+                        {
+                            <tr>
+                                <td>
+                                    <div style="font-weight:600;font-size:13px;">@item.Name</div>
+                                    <div style="font-size:11px;color:var(--text-muted);">@item.Code</div>
+                                </td>
+                                <td style="font-weight:700;color:var(--danger);">@item.Stock</td>
+                                <td style="color:var(--text-muted);">@item.Min</td>
+                                <td><span class="badge badge-red">Rupture</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<Activity> activities = new() {
+        new() { Initials = "AM", AvatarBg = "#DEEBFF", AvatarColor = "#0F62FE", Text = "Ahmed Mansouri — consultation terminée", Time = "Il y a 5 min", Badge = "Consultation", BadgeColor = "blue" },
+        new() { Initials = "FB", AvatarBg = "#DEF7EC", AvatarColor = "#198038", Text = "Facture #INV-0042 créée — 180 €", Time = "Il y a 18 min", Badge = "Facture", BadgeColor = "green" },
+        new() { Initials = "SK", AvatarBg = "#FEF3C7", AvatarColor = "#B45309", Text = "Commande #PO-0015 validée", Time = "Il y a 35 min", Badge = "Achat", BadgeColor = "orange" },
+        new() { Initials = "LM", AvatarBg = "#DEEBFF", AvatarColor = "#0F62FE", Text = "Nouveaux produits ajoutés au stock", Time = "Il y a 1h", Badge = "Stock", BadgeColor = "blue" },
+        new() { Initials = "YB", AvatarBg = "#FFEBE6", AvatarColor = "#C9252D", Text = "Alerte : Gants nitrile — stock bas", Time = "Il y a 2h", Badge = "Alerte", BadgeColor = "red" },
+    };
+
+    private List<Appointment> todayAppointments = new() {
+        new() { Initials = "AM", Patient = "Ahmed Mansouri", Phone = "06 12 34 56 78", Time = "08:30", Act = "Consultation", Status = "Terminé", StatusColor = "green" },
+        new() { Initials = "FB", Patient = "Fatima Benali", Phone = "06 23 45 67 89", Time = "09:00", Act = "Détartrage", Status = "En cours", StatusColor = "blue" },
+        new() { Initials = "SK", Patient = "Sara Khelifi", Phone = "06 34 56 78 90", Time = "09:30", Act = "Obturation", Status = "Confirmé", StatusColor = "gray" },
+        new() { Initials = "LM", Patient = "Lyes Mehdaoui", Phone = "06 45 67 89 01", Time = "10:00", Act = "Extraction", Status = "En attente", StatusColor = "orange" },
+        new() { Initials = "YB", Patient = "Yasmine Benjelloun", Phone = "06 56 78 90 12", Time = "10:30", Act = "Consultation", Status = "Confirmé", StatusColor = "gray" },
+    };
+
+    private List<StockAlert> stockAlerts = new() {
+        new() { Name = "Gants nitrile bleu S", Code = "GANT-NIT-S", Stock = 3, Min = 10 },
+        new() { Name = "Masques chirurgicaux", Code = "MASK-CHIR", Stock = 5, Min = 15 },
+        new() { Name = "Compresses stériles 5x5", Code = "COMPR-5X5", Stock = 8, Min = 20 },
+        new() { Name = "Seringues 5ml", Code = "SERING-5ML", Stock = 2, Min = 10 },
+        new() { Name = "Sérum physiologique", Code = "SERUM-PHY", Stock = 0, Min = 20 },
+    };
+
+    class Activity { public string Initials { get; set; } = ""; public string AvatarBg { get; set; } = ""; public string AvatarColor { get; set; } = ""; public string Text { get; set; } = ""; public string Time { get; set; } = ""; public string Badge { get; set; } = ""; public string BadgeColor { get; set; } = ""; }
+    class Appointment { public string Initials { get; set; } = ""; public string Patient { get; set; } = ""; public string Phone { get; set; } = ""; public string Time { get; set; } = ""; public string Act { get; set; } = ""; public string Status { get; set; } = ""; public string StatusColor { get; set; } = ""; }
+    class StockAlert { public string Name { get; set; } = ""; public string Code { get; set; } = ""; public int Stock { get; set; } public int Min { get; set; } }
+}

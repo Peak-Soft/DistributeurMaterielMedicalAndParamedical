@@ -16,10 +16,9 @@ public class StockItemConfiguration : IEntityTypeConfiguration<StockItem>
         builder.Property(e => e.Name).IsRequired().HasMaxLength(200);
         builder.Property(e => e.Description).HasMaxLength(1000);
         builder.Property(e => e.CategoryId).IsRequired();
-        builder.Property(e => e.UnitOfMeasure).IsRequired().HasMaxLength(20);
+        builder.Property(e => e.UnitId).IsRequired();
         builder.Property(e => e.PurchasePrice).HasPrecision(18, 4).IsRequired();
         builder.Property(e => e.SellingPrice).HasPrecision(18, 4).IsRequired();
-        builder.Property(e => e.VatRate).HasPrecision(5, 4).IsRequired();
         builder.Property(e => e.CurrentStock).IsRequired();
         builder.Property(e => e.ReorderLevel).IsRequired();
         builder.Property(e => e.MinStockLevel).IsRequired();
@@ -39,6 +38,21 @@ public class StockItemConfiguration : IEntityTypeConfiguration<StockItem>
             .WithMany(c => c.StockItems)
             .HasForeignKey(e => e.CategoryId)
             .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne(e => e.Unit)
+            .WithMany(u => u.StockItems)
+            .HasForeignKey(e => e.UnitId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.HasOne(e => e.Packaging)
+            .WithMany(p => p.StockItems)
+            .HasForeignKey(e => e.PackagingId)
+            .OnDelete(DeleteBehavior.SetNull);
+
+        builder.HasOne(e => e.VatRate)
+            .WithMany(v => v.StockItems)
+            .HasForeignKey(e => e.VatRateId)
+            .OnDelete(DeleteBehavior.SetNull);
 
         builder.HasMany(e => e.Batches)
             .WithOne(b => b.StockItem)

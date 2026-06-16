@@ -126,7 +126,7 @@ public static class PurchaseOrderCommands
                     OrderedQuantity = line.Quantity,
                     ReceivedQuantity = 0,
                     UnitPrice = line.UnitPrice,
-                    VatRate = stockItem.VatRate,
+                    VatRate = stockItem.VatRate?.Rate ?? 0m,
                     TenantId = order.TenantId
                 };
                 _context.PurchaseOrderLines.Add(orderLine);

@@ -1,0 +1,47 @@
+@page "/donnees-de-base/devises"
+<div>
+    <div class="page-header">
+        <div><h1 class="page-title">Devises</h1><p class="page-subtitle">Gestion des devises et taux de change</p></div>
+        <button class="btn btn-primary"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nouvelle devise</button>
+    </div>
+    <div class="grid-2">
+        @foreach (var c in currencies) {
+            <div class="card">
+                <div class="card-header">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div style="font-size:28px;font-weight:800;">@c.Symbol</div>
+                        <div>
+                            <div class="card-title">@c.Name</div>
+                            <div style="font-size:12px;color:var(--text-muted);font-family:monospace;">@c.Code — ISO @c.IsoCode</div>
+                        </div>
+                    </div>
+                    @if (c.IsBase) { <span class="badge badge-blue">Base</span> } else { <span class="badge badge-gray">Secondaire</span> }
+                </div>
+                <div class="card-body">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                        <div>
+                            <div style="font-size:12px;color:var(--text-muted);">Taux de change</div>
+                            <div style="font-size:20px;font-weight:800;">1 @c.BaseCurrency = @c.Rate.ToString("N4") @c.Code</div>
+                        </div>
+                        <div>
+                            <div style="font-size:12px;color:var(--text-muted);">Dernière mise à jour</div>
+                            <div style="font-size:14px;font-weight:600;">@c.LastUpdate.ToString("dd/MM/yyyy")</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer" style="display:flex;justify-content:flex-end;gap:8px;">
+                    <button class="btn btn-secondary btn-sm">Mettre à jour le taux</button>
+                    <button class="btn btn-ghost btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>Modifier</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+@code {
+    private List<CurrencyRow> currencies = new() {
+        new() { Code="MAD", Name="Dirham marocain", Symbol="DH", IsoCode="504", Rate=1.0000m, BaseCurrency="MAD", IsBase=true, LastUpdate=new DateTime(2026,1,16) },
+        new() { Code="EUR", Name="Euro", Symbol="€", IsoCode="978", Rate=0.0910m, BaseCurrency="MAD", IsBase=false, LastUpdate=new DateTime(2026,1,16) },
+        new() { Code="USD", Name="Dollar américain", Symbol="$", IsoCode="840", Rate=0.0998m, BaseCurrency="MAD", IsBase=false, LastUpdate=new DateTime(2026,1,16) },
+    };
+    class CurrencyRow { public string Code=""; public string Name=""; public string Symbol=""; public string IsoCode=""; public decimal Rate; public string BaseCurrency=""; public bool IsBase; public DateTime LastUpdate; }
+}

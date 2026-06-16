@@ -28,7 +28,7 @@ public static class StockItemCommands
             RuleFor(x => x.CategoryId)
                 .NotEmpty().WithMessage("La catégorie est obligatoire");
 
-            RuleFor(x => x.UnitOfMeasure)
+            RuleFor(x => x.UnitId)
                 .NotEmpty().WithMessage("L'unité de mesure est obligatoire");
 
             RuleFor(x => x.PurchasePrice)
@@ -36,9 +36,6 @@ public static class StockItemCommands
 
             RuleFor(x => x.SellingPrice)
                 .GreaterThanOrEqualTo(0).WithMessage("Le prix de vente doit être positif");
-
-            RuleFor(x => x.VatRate)
-                .InclusiveBetween(0, 1).WithMessage("Le taux de TVA doit être entre 0 et 1");
 
             RuleFor(x => x.ReorderLevel)
                 .GreaterThanOrEqualTo(0).WithMessage("Le niveau de réapprovisionnement doit être positif");
@@ -137,10 +134,10 @@ public static class StockItemCommands
                 Name = request.Name,
                 Description = request.Description,
                 CategoryId = request.CategoryId,
-                UnitOfMeasure = request.UnitOfMeasure,
+                UnitId = request.UnitId,
                 PurchasePrice = request.PurchasePrice,
                 SellingPrice = request.SellingPrice,
-                VatRate = request.VatRate,
+                VatRateId = request.VatRateId,
                 ReorderLevel = request.ReorderLevel,
                 MinStockLevel = request.MinStockLevel,
                 MaxStockLevel = request.MaxStockLevel,
@@ -211,10 +208,10 @@ public static class StockItemCommands
             stockItem.Name = request.Name;
             stockItem.Description = request.Description;
             stockItem.CategoryId = request.CategoryId;
-            stockItem.UnitOfMeasure = request.UnitOfMeasure;
+            stockItem.UnitId = request.UnitId;
             stockItem.PurchasePrice = request.PurchasePrice;
             stockItem.SellingPrice = request.SellingPrice;
-            stockItem.VatRate = request.VatRate;
+            stockItem.VatRateId = request.VatRateId;
             stockItem.ReorderLevel = request.ReorderLevel;
             stockItem.MinStockLevel = request.MinStockLevel;
             stockItem.MaxStockLevel = request.MaxStockLevel;

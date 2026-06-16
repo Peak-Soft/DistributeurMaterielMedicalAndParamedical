@@ -1,0 +1,87 @@
+@page "/utilisateurs"
+
+<div>
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Utilisateurs</h1>
+            <p class="page-subtitle">Gestion des comptes et rôles</p>
+        </div>
+        <button class="btn btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            Nouvel utilisateur
+        </button>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <div class="search-bar" style="flex:1;max-width:320px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input class="form-control" type="text" placeholder="Rechercher un utilisateur..." />
+            </div>
+        </div>
+        <div class="table-wrapper" style="border:none;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Utilisateur</th>
+                        <th>Rôle</th>
+                        <th>Email</th>
+                        <th>Dernière connexion</th>
+                        <th>Statut</th>
+                        <th style="text-align:right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var u in users)
+                    {
+                        <tr>
+                            <td>
+                                <div style="display:flex;align-items:center;gap:12px;">
+                                    <div class="avatar" style="background:var(--primary-light);color:var(--primary);">@u.Initials</div>
+                                    <div>
+                                        <div style="font-weight:600;">@u.FullName</div>
+                                        <div style="font-size:11px;color:var(--text-muted);">@u.Username</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-@u.RoleColor">@u.Role</span></td>
+                            <td style="color:var(--text-secondary);">@u.Email</td>
+                            <td>@u.LastLogin</td>
+                            <td>
+                                @if (u.IsActive) {
+                                    <span class="badge badge-green">Actif</span>
+                                } else {
+                                    <span class="badge badge-gray">Inactif</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="action-btns" style="justify-content:flex-end;">
+                                    <button class="btn btn-ghost btn-icon btn-sm" title="Réinitialiser mot de passe">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                                    </button>
+                                    <button class="btn btn-ghost btn-icon btn-sm" title="Modifier">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                                    </button>
+                                    <button class="btn btn-ghost btn-icon btn-sm" title="Supprimer" style="color:var(--danger);">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<UserRow> users = new() {
+        new() { Initials = "AD", FullName = "Administrateur Système", Username = "admin", Email = "admin@dentalmanager.local", Role = "Administrateur", RoleColor = "blue", LastLogin = "16 Jan 2026 — 21:31", IsActive = true },
+        new() { Initials = "DA", FullName = "Dr. Amrani", Username = "amrani", Email = "amrani@dentalmanager.local", Role = "Médecin", RoleColor = "green", LastLogin = "16 Jan 2026 — 10:15", IsActive = true },
+        new() { Initials = "SB", FullName = "Samira Benali", Username = "sbenali", Email = "sbenali@dentalmanager.local", Role = "Secrétaire", RoleColor = "orange", LastLogin = "15 Jan 2026 — 17:45", IsActive = true },
+        new() { Initials = "MK", FullName = "Mohamed Khadiri", Username = "mkhadiri", Email = "mkhadiri@dentalmanager.local", Role = "Comptable", RoleColor = "gray", LastLogin = "14 Jan 2026 — 09:30", IsActive = true },
+        new() { Initials = "NH", FullName = "Nadia Hjira", Username = "nhjira", Email = "nhjira@email.com", Role = "Secrétaire", RoleColor = "orange", LastLogin = "10 Jan 2026 — 16:00", IsActive = false },
+    };
+    class UserRow { public string Initials { get; set; } = ""; public string FullName { get; set; } = ""; public string Username { get; set; } = ""; public string Email { get; set; } = ""; public string Role { get; set; } = ""; public string RoleColor { get; set; } = ""; public string LastLogin { get; set; } = ""; public bool IsActive { get; set; } }
+}

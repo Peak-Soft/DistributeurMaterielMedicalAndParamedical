@@ -1,0 +1,41 @@
+@page "/donnees-de-base/unites"
+<div>
+    <div class="page-header">
+        <div><h1 class="page-title">Unités de mesure</h1><p class="page-subtitle">8 unités configurées</p></div>
+        <button class="btn btn-primary"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nouvelle unité</button>
+    </div>
+    <div class="card">
+        <div class="table-wrapper" style="border:none;">
+            <table class="data-table">
+                <thead><tr><th>Code</th><th>Désignation</th><th>Symbole</th><th>Type</th><th>Décimales</th><th>Articles</th><th>Statut</th><th style="text-align:right;">Actions</th></tr></thead>
+                <tbody>
+                    @foreach (var u in units) {
+                        <tr>
+                            <td style="font-family:monospace;font-weight:700;">@u.Code</td>
+                            <td style="font-weight:600;">@u.Name</td>
+                            <td style="font-size:16px;font-weight:700;">@u.Symbol</td>
+                            <td><span class="badge badge-@u.TypeColor">@(u.IsDecimal ? "Décimal" : "Entier")</span></td>
+                            <td>@u.DecimalPlaces</td>
+                            <td>@u.ItemCount</td>
+                            <td><span class="badge badge-@u.StatusColor">@(u.IsActive ? "Actif" : "Inactif")</span></td>
+                            <td><div class="action-btns" style="justify-content:flex-end;"><button class="btn btn-ghost btn-icon btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button></div></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+@code {
+    private List<UnitRow> units = new() {
+        new() { Code="U", Name="Unité", Symbol="u", IsDecimal=false, DecimalPlaces=0, ItemCount=120, IsActive=true, StatusColor="green", TypeColor="blue" },
+        new() { Code="BOITE", Name="Boîte", Symbol="bx", IsDecimal=false, DecimalPlaces=0, ItemCount=85, IsActive=true, StatusColor="green", TypeColor="blue" },
+        new() { Code="KG", Name="Kilogramme", Symbol="kg", IsDecimal=true, DecimalPlaces=3, ItemCount=24, IsActive=true, StatusColor="green", TypeColor="orange" },
+        new() { Code="L", Name="Litre", Symbol="L", IsDecimal=true, DecimalPlaces=2, ItemCount=18, IsActive=true, StatusColor="green", TypeColor="orange" },
+        new() { Code="M", Name="Mètre", Symbol="m", IsDecimal=true, DecimalPlaces=2, ItemCount=12, IsActive=true, StatusColor="green", TypeColor="orange" },
+        new() { Code="PAQUET", Name="Paquet", Symbol="pk", IsDecimal=false, DecimalPlaces=0, ItemCount=42, IsActive=true, StatusColor="green", TypeColor="blue" },
+        new() { Code="FLACON", Name="Flacon", Symbol="fl", IsDecimal=false, DecimalPlaces=0, ItemCount=30, IsActive=true, StatusColor="green", TypeColor="blue" },
+        new() { Code="SET", Name="Kit / Set", Symbol="st", IsDecimal=false, DecimalPlaces=0, ItemCount=8, IsActive=false, StatusColor="gray", TypeColor="blue" },
+    };
+    class UnitRow { public string Code=""; public string Name=""; public string Symbol=""; public bool IsDecimal; public int DecimalPlaces; public int ItemCount; public bool IsActive; public string StatusColor=""; public string TypeColor=""; }
+}

@@ -1,0 +1,41 @@
+@page "/donnees-de-base/familles"
+<div>
+    <div class="page-header">
+        <div><h1 class="page-title">Familles d'articles</h1><p class="page-subtitle">Catégories et familles de produits</p></div>
+        <button class="btn btn-primary"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nouvelle famille</button>
+    </div>
+    <div class="grid-3">
+        @foreach (var f in families) {
+            <div class="card">
+                <div class="card-header">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div style="width:12px;height:12px;border-radius:50%;background:@f.Color;"></div>
+                        <div class="card-title">@f.Name</div>
+                    </div>
+                    <span class="badge badge-gray">@f.Code</span>
+                </div>
+                <div class="card-body">
+                    <p style="font-size:13px;color:var(--text-muted);margin:0 0 12px;">@(f.Description ?? "—")</p>
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <div><span style="font-size:22px;font-weight:800;">@f.ItemCount</span><span style="font-size:13px;color:var(--text-muted);margin-left:4px;">articles</span></div>
+                        <span class="badge badge-@f.StatusColor">@(f.IsActive ? "Actif" : "Inactif")</span>
+                    </div>
+                </div>
+                <div class="card-footer" style="display:flex;justify-content:flex-end;gap:8px;">
+                    <button class="btn btn-ghost btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>Modifier</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+@code {
+    private List<FamilleRow> families = new() {
+        new() { Code="CONSO", Name="Consommables", Description="Gants, masques, compresses, seringues", Color="#4CAF50", ItemCount=124, IsActive=true, StatusColor="green" },
+        new() { Code="PROTH", Name="Prothèses", Description="Matériaux de prothèse dentaire", Color="#2196F3", ItemCount=48, IsActive=true, StatusColor="green" },
+        new() { Code="INSTR", Name="Instruments", Description="Instruments chirurgicaux et dentaires", Color="#FF9800", ItemCount=36, IsActive=true, StatusColor="green" },
+        new() { Code="MEDIC", Name="Médicaments", Description="Produits médicamenteux", Color="#F44336", ItemCount=62, IsActive=true, StatusColor="green" },
+        new() { Code="HYGI", Name="Hygiène", Description="Produits d'hygiène et désinfection", Color="#9C27B0", ItemCount=42, IsActive=true, StatusColor="green" },
+        new() { Code="ORTHO", Name="Orthodontie", Description="Matériel orthodontique", Color="#00BCD4", ItemCount=18, IsActive=true, StatusColor="green" },
+    };
+    class FamilleRow { public string Code=""; public string Name=""; public string? Description; public string Color; public int ItemCount; public bool IsActive; public string StatusColor; }
+}

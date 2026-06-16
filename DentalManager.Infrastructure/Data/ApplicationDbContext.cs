@@ -18,23 +18,37 @@ public class ApplicationDbContext : DbContext, IApplicationDbContext
     public DbSet<InvoiceLine> InvoiceLines => Set<InvoiceLine>();
     public DbSet<Payment> Payments => Set<Payment>();
     public DbSet<Consultation> Consultations => Set<Consultation>();
-    public DbSet<Act> Acts => Set<Act>();
+public DbSet<Act> Acts => Set<Act>();
     public DbSet<ActCategory> ActCategories => Set<ActCategory>();
+    public DbSet<MeasurementUnit> MeasurementUnits => Set<MeasurementUnit>();
+    public DbSet<Packaging> Packagings => Set<Packaging>();
+    public DbSet<Client> Clients => Set<Client>();
+    public DbSet<Currency> Currencies => Set<Currency>();
+    public DbSet<VatRate> VatRates => Set<VatRate>();
+    public DbSet<FiscalYear> FiscalYears => Set<FiscalYear>();
+    public DbSet<Company> Companies => Set<Company>();
+    public DbSet<Setting> Settings => Set<Setting>();
+    public DbSet<User> Users => Set<User>();
+    public DbSet<Counter> Counters => Set<Counter>();
+    
+    // Stock
     public DbSet<StockItem> StockItems => Set<StockItem>();
-    public DbSet<StockMovement> StockMovements => Set<StockMovement>();
     public DbSet<StockBatch> StockBatches => Set<StockBatch>();
+    public DbSet<StockMovement> StockMovements => Set<StockMovement>();
     public DbSet<StockCategory> StockCategories => Set<StockCategory>();
+    
+    // Purchases
     public DbSet<Supplier> Suppliers => Set<Supplier>();
     public DbSet<PurchaseOrder> PurchaseOrders => Set<PurchaseOrder>();
     public DbSet<PurchaseOrderLine> PurchaseOrderLines => Set<PurchaseOrderLine>();
     public DbSet<PurchaseReceipt> PurchaseReceipts => Set<PurchaseReceipt>();
     public DbSet<PurchaseReceiptLine> PurchaseReceiptLines => Set<PurchaseReceiptLine>();
+    
+    // Treasury
     public DbSet<CashMovement> CashMovements => Set<CashMovement>();
     public DbSet<ExpenseCategory> ExpenseCategories => Set<ExpenseCategory>();
     public DbSet<BankAccount> BankAccounts => Set<BankAccount>();
     public DbSet<BankStatementLine> BankStatementLines => Set<BankStatementLine>();
-    public DbSet<User> Users => Set<User>();
-    public DbSet<Counter> Counters => Set<Counter>();
     
     public Guid? TenantId { get; set; }
     

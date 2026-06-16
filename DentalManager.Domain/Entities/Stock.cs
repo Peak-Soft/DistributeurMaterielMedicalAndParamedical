@@ -9,10 +9,11 @@ public class StockItem : BaseEntity, ISoftDeletable
     public string Name { get; set; } = null!;
     public string? Description { get; set; }
     public Guid CategoryId { get; set; }
-    public string UnitOfMeasure { get; set; } = null!;
+    public Guid UnitId { get; set; }                    // Unité de mesure
+    public Guid? PackagingId { get; set; }              // Conditionnement
     public decimal PurchasePrice { get; set; }
     public decimal SellingPrice { get; set; }
-    public decimal VatRate { get; set; } = 0.20m;
+    public Guid? VatRateId { get; set; }               // TVA
     public int CurrentStock { get; set; }
     public int ReorderLevel { get; set; }
     public int MinStockLevel { get; set; }
@@ -30,6 +31,9 @@ public class StockItem : BaseEntity, ISoftDeletable
     
     // Navigation
     public StockCategory Category { get; set; } = null!;
+    public MeasurementUnit Unit { get; set; } = null!;
+    public Packaging? Packaging { get; set; }
+    public VatRate? VatRate { get; set; }
     public ICollection<StockBatch> Batches { get; set; } = new List<StockBatch>();
     public ICollection<StockMovement> Movements { get; set; } = new List<StockMovement>();
     public ICollection<InvoiceLine> InvoiceLines { get; set; } = new List<InvoiceLine>();

@@ -41,7 +41,15 @@ public interface IApplicationDbContext
     // Master Data
     DbSet<Act> Acts { get; }
     DbSet<ActCategory> ActCategories { get; }
-    
+    DbSet<MeasurementUnit> MeasurementUnits { get; }
+    DbSet<Packaging> Packagings { get; }
+    DbSet<Client> Clients { get; }
+    DbSet<Currency> Currencies { get; }
+    DbSet<VatRate> VatRates { get; }
+    DbSet<FiscalYear> FiscalYears { get; }
+    DbSet<Company> Companies { get; }
+    DbSet<Setting> Settings { get; }
+
     // Users
     DbSet<User> Users { get; }
     

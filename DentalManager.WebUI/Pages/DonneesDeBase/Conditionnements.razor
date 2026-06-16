@@ -1,0 +1,38 @@
+@page "/donnees-de-base/conditionnements"
+<div>
+    <div class="page-header">
+        <div><h1 class="page-title">Conditionnements</h1><p class="page-subtitle">Unités de conditionnement des articles</p></div>
+        <button class="btn btn-primary"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nouveau</button>
+    </div>
+    <div class="card">
+        <div class="table-wrapper" style="border:none;">
+            <table class="data-table">
+                <thead><tr><th>Code</th><th>Désignation</th><th>Unités/colis</th><th>Poids (kg)</th><th>Articles</th><th>Statut</th><th style="text-align:right;">Actions</th></tr></thead>
+                <tbody>
+                    @foreach (var p in packagings) {
+                        <tr>
+                            <td style="font-family:monospace;font-weight:700;">@p.Code</td>
+                            <td style="font-weight:600;">@p.Name</td>
+                            <td>@p.Units</td>
+                            <td>@p.Weight.ToString("N3") kg</td>
+                            <td>@p.ItemCount</td>
+                            <td><span class="badge badge-@p.StatusColor">@(p.IsActive ? "Actif" : "Inactif")</span></td>
+                            <td><div class="action-btns" style="justify-content:flex-end;"><button class="btn btn-ghost btn-icon btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button></div></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+@code {
+    private List<PackagingRow> packagings = new() {
+        new() { Code="BOITE-100", Name="Boîte de 100 unités", Units=100, Weight=0.150m, ItemCount=24, IsActive=true, StatusColor="green" },
+        new() { Code="BOITE-50", Name="Boîte de 50 unités", Units=50, Weight=0.080m, ItemCount=36, IsActive=true, StatusColor="green" },
+        new() { Code="FLACON-500", Name="Flacon 500ml", Units=1, Weight=0.550m, ItemCount=18, IsActive=true, StatusColor="green" },
+        new() { Code="FLACON-250", Name="Flacon 250ml", Units=1, Weight=0.280m, ItemCount=22, IsActive=true, StatusColor="green" },
+        new() { Code="SACHET-100", Name="Sachet de 100g", Units=1, Weight=0.110m, ItemCount=12, IsActive=true, StatusColor="green" },
+        new() { Code="CARTON-24", Name="Carton de 24 unités", Units=24, Weight=2.400m, ItemCount=8, IsActive=true, StatusColor="green" },
+    };
+    class PackagingRow { public string Code=""; public string Name=""; public int Units; public decimal Weight; public int ItemCount; public bool IsActive; public string StatusColor; }
+}

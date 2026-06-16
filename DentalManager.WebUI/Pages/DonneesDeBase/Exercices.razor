@@ -1,0 +1,45 @@
+@page "/donnees-de-base/exercices"
+<div>
+    <div class="page-header">
+        <div><h1 class="page-title">Exercices comptables</h1><p class="page-subtitle">Gestion des années fiscales et clôture</p></div>
+        <button class="btn btn-primary"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nouvel exercice</button>
+    </div>
+    <div class="card">
+        <div class="table-wrapper" style="border:none;">
+            <table class="data-table">
+                <thead><tr><th>Année</th><th>Période</th><th>Statut</th><th>Total revenus</th><th>Total charges</th><th>Résultat net</th><th>Clôturé par</th><th style="text-align:right;">Actions</th></tr></thead>
+                <tbody>
+                    @foreach (var y in years) {
+                        <tr>
+                            <td style="font-size:18px;font-weight:800;">@y.Year</td>
+                            <td>@y.Start.ToString("dd/MM/yyyy") — @y.End.ToString("dd/MM/yyyy")</td>
+                            <td><span class="badge badge-@y.StatusColor">@y.Status</span></td>
+                            <td style="font-weight:700;color:var(--success);">@y.Revenue.ToString("N2") DH</td>
+                            <td style="font-weight:700;color:var(--danger);">@y.Expenses.ToString("N2") DH</td>
+                            <td style="font-weight:800;color:@(y.Net >= 0 ? "var(--success)" : "var(--danger)");">@y.Net.ToString("N2") DH</td>
+                            <td>@(y.ClosedBy ?? "—")</td>
+                            <td>
+                                <div class="action-btns" style="justify-content:flex-end;">
+                                    @if (y.Status == "Ouvert") {
+                                        <button class="btn btn-secondary btn-sm">Clôturer</button>
+                                    } else {
+                                        <button class="btn btn-secondary btn-sm">Rouvrir</button>
+                                    }
+                                    <button class="btn btn-ghost btn-icon btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+@code {
+    private List<YearRow> years = new() {
+        new() { Year=2026, Start=new DateTime(2026,1,1), End=new DateTime(2026,12,31), Status="Ouvert", Revenue=24850m, Expenses=8120m, Net=16730m, ClosedBy=null, StatusColor="green" },
+        new() { Year=2025, Start=new DateTime(2025,1,1), End=new DateTime(2025,12,31), Status="Clôturé", Revenue=284000m, Expenses=142000m, Net=142000m, ClosedBy="Admin", StatusColor="gray" },
+        new() { Year=2024, Start=new DateTime(2024,1,1), End=new DateTime(2024,12,31), Status="Clôturé", Revenue=195000m, Expenses=98000m, Net=97000m, ClosedBy="Admin", StatusColor="gray" },
+    };
+    class YearRow { public int Year; public DateTime Start; public DateTime End; public string Status; public decimal Revenue; public decimal Expenses; public decimal Net; public string? ClosedBy; public string StatusColor; }
+}

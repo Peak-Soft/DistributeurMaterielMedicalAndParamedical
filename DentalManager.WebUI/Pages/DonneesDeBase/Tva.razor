@@ -1,0 +1,52 @@
+@page "/donnees-de-base/tva"
+<div>
+    <div class="page-header">
+        <div><h1 class="page-title">Taux de TVA</h1><p class="page-subtitle">Configuration des taux de taxe sur la valeur ajoutée</p></div>
+        <button class="btn btn-primary"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nouveau taux</button>
+    </div>
+    <div class="grid-2">
+        @foreach (var t in vatRates) {
+            <div class="card">
+                <div class="card-header">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div style="width:48px;height:48px;border-radius:12px;background:var(--primary-light);color:var(--primary);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;">@(t.RatePct)%</div>
+                        <div>
+                            <div class="card-title">@t.Name</div>
+                            <div style="font-size:12px;font-family:monospace;color:var(--text-muted);">@t.Code</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;gap:6px;align-items:center;">
+                        @if (t.IsDefault) { <span class="badge badge-green">Par défaut</span> }
+                        <span class="badge badge-@t.StatusColor">@(t.IsActive ? "Actif" : "Inactif")</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    @if (t.Description != null) { <p style="font-size:13px;color:var(--text-secondary);margin:0 0 12px;">@t.Description</p> }
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                        <div style="padding:12px;background:var(--page-bg);border-radius:8px;">
+                            <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Valeur</div>
+                            <div style="font-size:22px;font-weight:800;">@(t.RatePct)%</div>
+                        </div>
+                        <div style="padding:12px;background:var(--page-bg);border-radius:8px;">
+                            <div style="font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;">Articles</div>
+                            <div style="font-size:22px;font-weight:800;">@t.ItemCount</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer" style="display:flex;justify-content:flex-end;gap:8px;">
+                    @if (!t.IsDefault) { <button class="btn btn-secondary btn-sm">Définir par défaut</button> }
+                    <button class="btn btn-ghost btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>Modifier</button>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+@code {
+    private List<VatRow> vatRates = new() {
+        new() { Code="TVA0", Name="Exonéré", RatePct=0, Description="Exonéré de TVA — opérations hors champ", IsDefault=false, IsActive=true, StatusColor="green", ItemCount=12 },
+        new() { Code="TVA7", Name="TVA réduite 7%", RatePct=7, Description="Médicaments et produits de santé à taux réduit", IsDefault=false, IsActive=true, StatusColor="green", ItemCount=48 },
+        new() { Code="TVA14", Name="TVA réduite 14%", RatePct=14, Description=" Certains produits médicaux et équipements", IsDefault=false, IsActive=true, StatusColor="green", ItemCount=35 },
+        new() { Code="TVA20", Name="TVA normale 20%", RatePct=20, Description="Taux normal applicable à la majorité des prestations", IsDefault=true, IsActive=true, StatusColor="green", ItemCount=217 },
+    };
+    class VatRow { public string Code=""; public string Name=""; public int RatePct; public string? Description; public bool IsDefault; public bool IsActive; public string StatusColor=""; public int ItemCount; }
+}

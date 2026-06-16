@@ -26,6 +26,8 @@ public static class StockItemQueries
         {
             var stockItem = await _context.StockItems
                 .Include(x => x.Category)
+                .Include(x => x.Unit)
+                .Include(x => x.VatRate)
                 .Include(x => x.Batches.Where(b => !b.IsDeleted && b.Quantity > 0))
                 .Include(x => x.Movements.OrderByDescending(m => m.CreatedAt).Take(20))
                 .FirstOrDefaultAsync(x => x.Id == request.Id && !x.IsDeleted, ct);
@@ -60,10 +62,13 @@ public static class StockItemQueries
                 stockItem.Description,
                 stockItem.CategoryId,
                 stockItem.Category?.Name ?? "",
-                stockItem.UnitOfMeasure,
+                stockItem.UnitId,
+                stockItem.Unit?.Name ?? "",
+                stockItem.Unit?.Symbol,
                 stockItem.PurchasePrice,
                 stockItem.SellingPrice,
-                stockItem.VatRate,
+                stockItem.VatRateId,
+                stockItem.VatRate?.Rate,
                 stockItem.CurrentStock,
                 stockItem.ReorderLevel,
                 stockItem.MinStockLevel,
@@ -99,6 +104,9 @@ public static class StockItemQueries
         {
             var query = _context.StockItems
                 .Include(x => x.Category)
+                .Include(x => x.Unit)
+                .Include(x => x.VatRate)
+                .Include(x => x.Batches)
                 .Where(x => !x.IsDeleted)
                 .AsQueryable();
 
@@ -115,8 +123,8 @@ public static class StockItemQueries
             if (request.CategoryId.HasValue)
                 query = query.Where(x => x.CategoryId == request.CategoryId);
 
-            if (!string.IsNullOrWhiteSpace(request.UnitOfMeasure))
-                query = query.Where(x => x.UnitOfMeasure == request.UnitOfMeasure);
+            if (request.UnitId.HasValue)
+                query = query.Where(x => x.UnitId == request.UnitId);
 
             if (request.IsBelowStock == true)
                 query = query.Where(x => x.CurrentStock <= x.ReorderLevel);
@@ -158,10 +166,13 @@ public static class StockItemQueries
                 x.Description,
                 x.CategoryId,
                 x.Category?.Name ?? "",
-                x.UnitOfMeasure,
+                x.UnitId,
+                x.Unit?.Name ?? "",
+                x.Unit?.Symbol,
                 x.PurchasePrice,
                 x.SellingPrice,
-                x.VatRate,
+                x.VatRateId,
+                x.VatRate?.Rate,
                 x.CurrentStock,
                 x.ReorderLevel,
                 x.MinStockLevel,
@@ -195,6 +206,9 @@ public static class StockItemQueries
         {
             var query = _context.StockItems
                 .Include(x => x.Category)
+                .Include(x => x.Unit)
+                .Include(x => x.VatRate)
+                .Include(x => x.Batches)
                 .Where(x => !x.IsDeleted && x.IsActive)
                 .AsQueryable();
 
@@ -217,8 +231,10 @@ public static class StockItemQueries
 
             return items.Select(x => new StockItemDto(
                 x.Id, x.Code, x.Barcode ?? "", x.Name, x.Description,
-                x.CategoryId, x.Category?.Name ?? "", x.UnitOfMeasure,
-                x.PurchasePrice, x.SellingPrice, x.VatRate, x.CurrentStock,
+                x.CategoryId, x.Category?.Name ?? "",
+                x.UnitId, x.Unit?.Name ?? "", x.Unit?.Symbol,
+                x.PurchasePrice, x.SellingPrice,
+                x.VatRateId, x.VatRate?.Rate, x.CurrentStock,
                 x.ReorderLevel, x.MinStockLevel, x.MaxStockLevel,
                 x.RequiresPrescription, x.IsActive,
                 x.CurrentStock <= x.ReorderLevel, x.CurrentStock <= x.MinStockLevel,

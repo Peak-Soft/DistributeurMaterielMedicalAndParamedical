@@ -23,7 +23,8 @@ public static class PurchaseOrderQueries
         {
             var order = await _context.PurchaseOrders
                 .Include(x => x.Supplier)
-                .Include(x => x.Lines).ThenInclude(l => l.StockItem)
+                .Include(x => x.Lines).ThenInclude(l => l.StockItem).ThenInclude(s => s.Unit)
+                .Include(x => x.Lines).ThenInclude(l => l.StockItem).ThenInclude(s => s.VatRate)
                 .Include(x => x.Receipts).ThenInclude(r => r.Lines)
                 .FirstOrDefaultAsync(x => x.Id == request.Id && !x.IsDeleted, ct);
 
@@ -36,7 +37,7 @@ public static class PurchaseOrderQueries
                 l.StockItem?.Code ?? "",
                 l.StockItem?.Name ?? "",
                 l.StockItem?.Barcode,
-                l.StockItem?.UnitOfMeasure ?? "",
+                l.StockItem?.Unit?.Name ?? "",
                 l.Quantity,
                 l.OrderedQuantity,
                 l.ReceivedQuantity,

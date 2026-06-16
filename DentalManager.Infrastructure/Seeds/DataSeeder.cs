@@ -69,15 +69,36 @@ public class DataSeeder : IDataSeeder
         };
         _context.StockCategories.AddRange(categories);
 
+        // Measurement Units
+        var units = new List<MeasurementUnit>
+        {
+            new() { Id = Guid.NewGuid(), Code = "BOX", Name = "Boîte", Symbol = "bx", Description = "Boîte / Unité de conditionnement", IsDecimal = false, DecimalPlaces = 0, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
+            new() { Id = Guid.NewGuid(), Code = "PKT", Name = "Paquet", Symbol = "pqt", Description = "Paquet", IsDecimal = false, DecimalPlaces = 0, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
+            new() { Id = Guid.NewGuid(), Code = "U", Name = "Unité", Symbol = "u", Description = "Unité", IsDecimal = false, DecimalPlaces = 0, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
+            new() { Id = Guid.NewGuid(), Code = "KG", Name = "Kilogramme", Symbol = "kg", Description = "Kilogramme", IsDecimal = true, DecimalPlaces = 3, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
+            new() { Id = Guid.NewGuid(), Code = "L", Name = "Litre", Symbol = "L", Description = "Litre", IsDecimal = true, DecimalPlaces = 2, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
+        };
+        _context.MeasurementUnits.AddRange(units);
+
+        // VAT Rates
+        var vatRates = new List<VatRate>
+        {
+            new() { Id = Guid.NewGuid(), Code = "TVA20", Name = "TVA 20%", Rate = 0.20m, Description = "Taux normal", IsDefault = true, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
+            new() { Id = Guid.NewGuid(), Code = "TVA14", Name = "TVA 14%", Rate = 0.14m, Description = "Taux intermédiaire", IsDefault = false, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
+            new() { Id = Guid.NewGuid(), Code = "TVA7", Name = "TVA 7%", Rate = 0.07m, Description = "Taux réduit", IsDefault = false, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
+            new() { Id = Guid.NewGuid(), Code = "EXO", Name = "Exonéré", Rate = 0m, Description = "Exonéré de TVA", IsDefault = false, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
+        };
+        _context.VatRates.AddRange(vatRates);
+
         // Stock Items
         var stockItems = new List<StockItem>
         {
-            new() { Id = Guid.NewGuid(), Code = "GANT-NIT-S", Name = "Gants nitrile bleu S", CategoryId = categories[0].Id, UnitOfMeasure = "Boîte", PurchasePrice = 5.50m, SellingPrice = 8.90m, CurrentStock = 50, ReorderLevel = 10, MinStockLevel = 5, MaxStockLevel = 100, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
-            new() { Id = Guid.NewGuid(), Code = "GANT-NIT-M", Name = "Gants nitrile bleu M", CategoryId = categories[0].Id, UnitOfMeasure = "Boîte", PurchasePrice = 5.50m, SellingPrice = 8.90m, CurrentStock = 45, ReorderLevel = 10, MinStockLevel = 5, MaxStockLevel = 100, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
-            new() { Id = Guid.NewGuid(), Code = "GANT-NIT-L", Name = "Gants nitrile bleu L", CategoryId = categories[0].Id, UnitOfMeasure = "Boîte", PurchasePrice = 5.50m, SellingPrice = 8.90m, CurrentStock = 40, ReorderLevel = 10, MinStockLevel = 5, MaxStockLevel = 100, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
-            new() { Id = Guid.NewGuid(), Code = "MASK-CHIR", Name = "Masques chirurgicaux", CategoryId = categories[0].Id, UnitOfMeasure = "Boîte", PurchasePrice = 3.20m, SellingPrice = 5.50m, CurrentStock = 60, ReorderLevel = 15, MinStockLevel = 5, MaxStockLevel = 200, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
-            new() { Id = Guid.NewGuid(), Code = "COMPR-5X5", Name = "Compresses stériles 5x5", CategoryId = categories[0].Id, UnitOfMeasure = "Paquet", PurchasePrice = 2.10m, SellingPrice = 3.80m, CurrentStock = 80, ReorderLevel = 20, MinStockLevel = 10, MaxStockLevel = 300, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
-            new() { Id = Guid.NewGuid(), Code = "SERING-5ML", Name = "Seringues 5ml", CategoryId = categories[0].Id, UnitOfMeasure = "Paquet", PurchasePrice = 4.80m, SellingPrice = 7.50m, CurrentStock = 30, ReorderLevel = 10, MinStockLevel = 5, MaxStockLevel = 150, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
+            new() { Id = Guid.NewGuid(), Code = "GANT-NIT-S", Name = "Gants nitrile bleu S", CategoryId = categories[0].Id, UnitId = units[0].Id, VatRateId = vatRates[0].Id, PurchasePrice = 5.50m, SellingPrice = 8.90m, CurrentStock = 50, ReorderLevel = 10, MinStockLevel = 5, MaxStockLevel = 100, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
+            new() { Id = Guid.NewGuid(), Code = "GANT-NIT-M", Name = "Gants nitrile bleu M", CategoryId = categories[0].Id, UnitId = units[0].Id, VatRateId = vatRates[0].Id, PurchasePrice = 5.50m, SellingPrice = 8.90m, CurrentStock = 45, ReorderLevel = 10, MinStockLevel = 5, MaxStockLevel = 100, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
+            new() { Id = Guid.NewGuid(), Code = "GANT-NIT-L", Name = "Gants nitrile bleu L", CategoryId = categories[0].Id, UnitId = units[0].Id, VatRateId = vatRates[0].Id, PurchasePrice = 5.50m, SellingPrice = 8.90m, CurrentStock = 40, ReorderLevel = 10, MinStockLevel = 5, MaxStockLevel = 100, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
+            new() { Id = Guid.NewGuid(), Code = "MASK-CHIR", Name = "Masques chirurgicaux", CategoryId = categories[0].Id, UnitId = units[0].Id, VatRateId = vatRates[0].Id, PurchasePrice = 3.20m, SellingPrice = 5.50m, CurrentStock = 60, ReorderLevel = 15, MinStockLevel = 5, MaxStockLevel = 200, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
+            new() { Id = Guid.NewGuid(), Code = "COMPR-5X5", Name = "Compresses stériles 5x5", CategoryId = categories[0].Id, UnitId = units[1].Id, VatRateId = vatRates[0].Id, PurchasePrice = 2.10m, SellingPrice = 3.80m, CurrentStock = 80, ReorderLevel = 20, MinStockLevel = 10, MaxStockLevel = 300, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
+            new() { Id = Guid.NewGuid(), Code = "SERING-5ML", Name = "Seringues 5ml", CategoryId = categories[0].Id, UnitId = units[1].Id, VatRateId = vatRates[0].Id, PurchasePrice = 4.80m, SellingPrice = 7.50m, CurrentStock = 30, ReorderLevel = 10, MinStockLevel = 5, MaxStockLevel = 150, TenantId = tenantId, CreatedAt = now, CreatedBy = "system" },
         };
         _context.StockItems.AddRange(stockItems);
 

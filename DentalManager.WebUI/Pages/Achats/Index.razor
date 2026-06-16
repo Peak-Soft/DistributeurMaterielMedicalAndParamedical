@@ -1,0 +1,78 @@
+@page "/achats"
+
+<div>
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Achats</h1>
+            <p class="page-subtitle">Commandes fournisseurs et réceptions</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+            <button class="btn btn-secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                Exporter
+            </button>
+            <button class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                Nouvelle commande
+            </button>
+        </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:24px;">
+        <div class="card">
+            <div class="card-header"><div class="card-title">Commandes en cours</div></div>
+            <div class="card-body">
+                <table class="data-table">
+                    <thead><tr><th>N° Commande</th><th>Fournisseur</th><th>Montant</th><th>Date</th><th>Statut</th></tr></thead>
+                    <tbody>
+                        @foreach (var po in purchaseOrders)
+                        {
+                            <tr>
+                                <td style="font-family:monospace;font-weight:700;color:var(--primary);">@po.Number</td>
+                                <td>@po.Supplier</td>
+                                <td style="font-weight:700;">@po.Amount.ToString("N2") €</td>
+                                <td>@po.Date.ToString("dd/MM/yyyy")</td>
+                                <td><span class="badge badge-@po.StatusColor">@po.Status</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header"><div class="card-title">Réceptions récentes</div></div>
+            <div class="card-body">
+                <table class="data-table">
+                    <thead><tr><th>N° Réception</th><th>Commande</th><th>Articles</th><th>Date</th><th>Statut</th></tr></thead>
+                    <tbody>
+                        @foreach (var rec in receipts)
+                        {
+                            <tr>
+                                <td style="font-family:monospace;font-weight:600;">@rec.Number</td>
+                                <td style="color:var(--text-muted);">@rec.Po</td>
+                                <td>@rec.Items</td>
+                                <td>@rec.Date.ToString("dd/MM/yyyy")</td>
+                                <td><span class="badge badge-@rec.StatusColor">@rec.Status</span></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<PoRow> purchaseOrders = new() {
+        new() { Number = "PO-0015", Supplier = "Dental Supply Co.", Amount = 1240.00m, Date = new DateTime(2026,1,14), Status = "Livré", StatusColor = "green" },
+        new() { Number = "PO-0016", Supplier = "MediMatériaux SAS", Amount = 890.50m, Date = new DateTime(2026,1,15), Status = "En cours", StatusColor = "blue" },
+        new() { Number = "PO-0017", Supplier = "Dental Supply Co.", Amount = 320.00m, Date = new DateTime(2026,1,16), Status = "Confirmé", StatusColor = "orange" },
+    };
+    private List<RecRow> receipts = new() {
+        new() { Number = "REC-0012", Po = "PO-0013", Items = 6, Date = new DateTime(2026,1,10), Status = "Reçue", StatusColor = "green" },
+        new() { Number = "REC-0013", Po = "PO-0014", Items = 3, Date = new DateTime(2026,1,12), Status = "Reçue", StatusColor = "green" },
+        new() { Number = "REC-0014", Po = "PO-0015", Items = 8, Date = new DateTime(2026,1,14), Status = "Reçue", StatusColor = "green" },
+    };
+    class PoRow { public string Number { get; set; } = ""; public string Supplier { get; set; } = ""; public decimal Amount { get; set; } public DateTime Date { get; set; } public string Status { get; set; } = ""; public string StatusColor { get; set; } = ""; }
+    class RecRow { public string Number { get; set; } = ""; public string Po { get; set; } = ""; public int Items { get; set; } public DateTime Date { get; set; } public string Status { get; set; } = ""; public string StatusColor { get; set; } = ""; }
+}

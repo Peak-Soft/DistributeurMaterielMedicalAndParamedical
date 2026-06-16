@@ -165,4 +165,52 @@ public static class MasterDataQueries
             return new PagedResult<SupplierDto>(dtos, total, request.Page, request.PageSize);
         }
     }
+
+    // ===== Measurement Units Lookup =====
+    public class GetMeasurementUnitsHandler : IRequestHandler<GetMeasurementUnitsQuery, IReadOnlyList<MeasurementUnitDto>>
+    {
+        private readonly IApplicationDbContext _context;
+        public GetMeasurementUnitsHandler(IApplicationDbContext context) => _context = context;
+
+        public async Task<IReadOnlyList<MeasurementUnitDto>> Handle(GetMeasurementUnitsQuery r, CancellationToken ct)
+        {
+            var q = _context.MeasurementUnits.Where(x => !x.IsDeleted);
+            if (r.IsActive.HasValue) q = q.Where(x => x.IsActive == r.IsActive);
+            return await q.OrderBy(x => x.Name)
+                .Select(x => new MeasurementUnitDto(x.Id, x.Code, x.Name, x.Symbol, x.Description, x.IsDecimal, x.DecimalPlaces, x.IsActive))
+                .ToListAsync(ct);
+        }
+    }
+
+    // ===== Packagings Lookup =====
+    public class GetPackagingsHandler : IRequestHandler<GetPackagingsQuery, IReadOnlyList<PackagingDto>>
+    {
+        private readonly IApplicationDbContext _context;
+        public GetPackagingsHandler(IApplicationDbContext context) => _context = context;
+
+        public async Task<IReadOnlyList<PackagingDto>> Handle(GetPackagingsQuery r, CancellationToken ct)
+        {
+            var q = _context.Packagings.Where(x => !x.IsDeleted);
+            if (r.IsActive.HasValue) q = q.Where(x => x.IsActive == r.IsActive);
+            return await q.OrderBy(x => x.Name)
+                .Select(x => new PackagingDto(x.Id, x.Code, x.Name, x.Description, x.UnitsPerPackage, x.PackageWeight, x.IsActive))
+                .ToListAsync(ct);
+        }
+    }
+
+    // ===== VAT Rates Lookup =====
+    public class GetVatRatesHandler : IRequestHandler<GetVatRatesQuery, IReadOnlyList<VatRateDto>>
+    {
+        private readonly IApplicationDbContext _context;
+        public GetVatRatesHandler(IApplicationDbContext context) => _context = context;
+
+        public async Task<IReadOnlyList<VatRateDto>> Handle(GetVatRatesQuery r, CancellationToken ct)
+        {
+            var q = _context.VatRates.Where(x => !x.IsDeleted);
+            if (r.IsActive.HasValue) q = q.Where(x => x.IsActive == r.IsActive);
+            return await q.OrderBy(x => x.Rate)
+                .Select(x => new VatRateDto(x.Id, x.Code, x.Name, x.Rate, x.Description, x.IsDefault, x.IsActive))
+                .ToListAsync(ct);
+        }
+    }
 }

@@ -1,0 +1,160 @@
+@page "/stock"
+
+<div>
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Stock</h1>
+            <p class="page-subtitle">Gestion des articles et inventaire</p>
+        </div>
+        <div style="display:flex;gap:8px;">
+            <button class="btn btn-secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                Importer
+            </button>
+            <button class="btn btn-secondary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg>
+                Exporter
+            </button>
+            <button class="btn btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+                Nouvel article
+            </button>
+        </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stat-cards" style="grid-template-columns:repeat(4,1fr);">
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div class="stat-card-icon blue"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg></div>
+            </div>
+            <div class="stat-card-value">1,842</div>
+            <div class="stat-card-label">Articles en stock</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div class="stat-card-icon red"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg></div>
+            </div>
+            <div class="stat-card-value">7</div>
+            <div class="stat-card-label">En rupture</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div class="stat-card-icon orange"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg></div>
+            </div>
+            <div class="stat-card-value">23</div>
+            <div class="stat-card-label">Stock bas</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-header">
+                <div class="stat-card-icon green"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+            </div>
+            <div class="stat-card-value">48 230 €</div>
+            <div class="stat-card-label">Valeur du stock</div>
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="card">
+        <div class="card-header">
+            <div class="search-bar" style="flex:1;max-width:320px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input class="form-control" type="text" placeholder="Rechercher un article..." />
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+                <select class="form-control form-select" style="width:auto;min-width:160px;">
+                    <option>Toutes les catégories</option>
+                    <option>Consommables</option>
+                    <option>Prothèses</option>
+                    <option>Instruments</option>
+                </select>
+                <button class="btn btn-secondary btn-sm">Réapprovisionner</button>
+            </div>
+        </div>
+        <div class="table-wrapper" style="border:none;">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Article</th>
+                        <th>Catégorie</th>
+                        <th>Stock actuel</th>
+                        <th>Seuil min.</th>
+                        <th>Prix achat</th>
+                        <th>Prix vente</th>
+                        <th>Statut</th>
+                        <th style="text-align:right;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in stockItems)
+                    {
+                        <tr>
+                            <td>
+                                <div style="font-weight:600;">@item.Name</div>
+                                <div style="font-size:11px;color:var(--text-muted);">@item.Code</div>
+                            </td>
+                            <td><span class="badge badge-gray">@item.Category</span></td>
+                            <td style="font-weight:700;color:@(item.Stock <= 0 ? "var(--danger)" : item.Stock < item.Min ? "var(--warning)" : "inherit");">@item.Stock</td>
+                            <td style="color:var(--text-muted);">@item.Min</td>
+                            <td>@item.BuyPrice €</td>
+                            <td style="font-weight:600;">@item.SellPrice €</td>
+                            <td>
+                                @if (item.Stock <= 0) {
+                                    <span class="badge badge-red">Rupture</span>
+                                } else if (item.Stock < item.Min) {
+                                    <span class="badge badge-orange">Stock bas</span>
+                                } else {
+                                    <span class="badge badge-green">OK</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="action-btns" style="justify-content:flex-end;">
+                                    <button class="btn btn-ghost btn-icon btn-sm" title="Modifier">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                                    </button>
+                                    <button class="btn btn-ghost btn-icon btn-sm" title="Historique">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/></svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer" style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:13px;color:var(--text-muted);">Affichage de 8 sur 42 articles</span>
+            <div class="pagination">
+                <button class="pagination-btn" disabled><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+                <button class="pagination-btn active">1</button>
+                <button class="pagination-btn">2</button>
+                <button class="pagination-btn">3</button>
+                <button class="pagination-btn">4</button>
+                <button class="pagination-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private List<StockItemRow> stockItems = new() {
+        new() { Name = "Gants nitrile bleu S", Code = "GANT-NIT-S", Category = "Consommables", Stock = 3, Min = 10, BuyPrice = 5.50m, SellPrice = 8.90m },
+        new() { Name = "Gants nitrile bleu M", Code = "GANT-NIT-M", Category = "Consommables", Stock = 45, Min = 10, BuyPrice = 5.50m, SellPrice = 8.90m },
+        new() { Name = "Masques chirurgicaux", Code = "MASK-CHIR", Category = "Consommables", Stock = 5, Min = 15, BuyPrice = 3.20m, SellPrice = 5.50m },
+        new() { Name = "Compresses stériles 5x5", Code = "COMPR-5X5", Category = "Consommables", Stock = 8, Min = 20, BuyPrice = 2.10m, SellPrice = 3.80m },
+        new() { Name = "Seringues 5ml", Code = "SERING-5ML", Category = "Consommables", Stock = 2, Min = 10, BuyPrice = 4.80m, SellPrice = 7.50m },
+        new() { Name = "Sérum physiologique 500ml", Code = "SERUM-PHY", Category = "Médicaments", Stock = 0, Min = 20, BuyPrice = 1.20m, SellPrice = 2.50m },
+        new() { Name = "Aiguilles injectables 0.3mm", Code = "AIG-INJ-03", Category = "Consommables", Stock = 120, Min = 30, BuyPrice = 0.45m, SellPrice = 1.20m },
+        new() { Name = "Anesthésique lidocaïne 2%", Code = "ANES-LIDO2", Category = "Médicaments", Stock = 25, Min = 10, BuyPrice = 8.50m, SellPrice = 14.00m },
+    };
+
+    class StockItemRow {
+        public string Name { get; set; } = "";
+        public string Code { get; set; } = "";
+        public string Category { get; set; } = "";
+        public int Stock { get; set; }
+        public int Min { get; set; }
+        public decimal BuyPrice { get; set; }
+        public decimal SellPrice { get; set; }
+    }
+}

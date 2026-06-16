@@ -11,14 +11,14 @@ public static class ApplicationDbContextExtensions
     {
         return builder.UseNpgsql(connectionString);
     }
-    
+
     public static IServiceCollection AddApplicationDbContext(
         this IServiceCollection services,
         string connectionString)
     {
         services.AddDbContext<ApplicationDbContext>(options =>
             options.UseNpgsql(connectionString));
-        
+
         return services;
     }
 }

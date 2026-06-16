@@ -1,0 +1,38 @@
+@page "/donnees-de-base/fournisseurs"
+<div>
+    <div class="page-header">
+        <div><h1 class="page-title">Fournisseurs</h1><p class="page-subtitle">8 fournisseurs actifs</p></div>
+        <button class="btn btn-primary"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Nouveau fournisseur</button>
+    </div>
+    <div class="card">
+        <div class="table-wrapper" style="border:none;">
+            <table class="data-table">
+                <thead><tr><th>Code</th><th>Fournisseur</th><th>ICE</th><th>Téléphone</th><th>Email</th><th>Conditions</th><th>Statut</th><th style="text-align:right;">Actions</th></tr></thead>
+                <tbody>
+                    @foreach (var f in fournisseurs) {
+                        <tr>
+                            <td style="font-family:monospace;font-weight:700;color:var(--primary);">@f.Code</td>
+                            <td style="font-weight:600;">@f.Name</td>
+                            <td style="font-family:monospace;font-size:12px;color:var(--text-muted);">@f.Ice</td>
+                            <td>@f.Phone</td>
+                            <td style="color:var(--text-secondary);">@f.Email</td>
+                            <td>@f.PaymentDays jours</td>
+                            <td><span class="badge badge-@f.StatusColor">@(f.Active ? "Actif" : "Inactif")</span></td>
+                            <td><div class="action-btns" style="justify-content:flex-end;"><button class="btn btn-ghost btn-icon btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button></div></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+@code {
+    private List<FournisseurRow> fournisseurs = new() {
+        new() { Code="FRN001", Name="Dental Supply Co.", Ice="001234567890003", Phone="+33 1 23 45 67 89", Email="contact@dentalsupply.fr", PaymentDays=30, Active=true, StatusColor="green" },
+        new() { Code="FRN002", Name="MediMatériaux SAS", Ice="009876543210003", Phone="+33 4 56 78 90 12", Email="info@medimateriaux.fr", PaymentDays=45, Active=true, StatusColor="green" },
+        new() { Code="FRN003", Name="Pharma Dent International", Ice="002345678901003", Phone="+212 5 22 33 44 55", Email="ventes@pharmadent.ma", PaymentDays=30, Active=true, StatusColor="green" },
+        new() { Code="FRN004", Name="Matériel Medical Maroc", Ice="003456789012003", Phone="+212 6 11 22 33 44", Email="contact@mmm.ma", PaymentDays=60, Active=true, StatusColor="green" },
+        new() { Code="FRN005", Name="Dental Pro Asia", Ice="004567890123003", Phone="+86 21 1234 5678", Email="export@dentalpro.cn", PaymentDays=30, Active=false, StatusColor="gray" },
+    };
+    class FournisseurRow { public string Code=""; public string Name=""; public string Ice=""; public string Phone=""; public string Email=""; public int PaymentDays; public bool Active; public string StatusColor=""; }
+}

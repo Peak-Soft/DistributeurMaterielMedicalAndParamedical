@@ -1,11 +1,172 @@
 @inherits LayoutComponentBase
+@inject NavigationManager Nav
 
-<div class="container">
-    <header class="my-4">
-        <h1>Dental Manager</h1>
-    </header>
-    
-    <main>
-        @Body
-    </main>
+<div class="app-wrapper">
+    <!-- SIDEBAR -->
+    <aside class="sidebar @(sidebarCollapsed ? "collapsed" : "")" id="sidebar">
+        <!-- Logo -->
+        <div class="sidebar-logo">
+            <div class="sidebar-logo-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </div>
+            <span class="sidebar-logo-text">DentalManager</span>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+            <div class="sidebar-section-title">Principal</div>
+
+            <a href="/" class="nav-item @(IsActive("/") ? "active" : "")">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+                <span class="nav-label">Tableau de bord</span>
+            </a>
+
+            <div class="sidebar-section-title">Gestion</div>
+
+            <a href="/patients" class="nav-item @(IsActive("/patients") ? "active" : "")">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span class="nav-label">Patients</span>
+                <span class="nav-badge">12</span>
+            </a>
+
+            <a href="/rendez-vous" class="nav-item @(IsActive("/rendez-vous") ? "active" : "")">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+                <span class="nav-label">Rendez-vous</span>
+            </a>
+
+            <a href="/stock" class="nav-item @(IsActive("/stock") ? "active" : "")">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+                <span class="nav-label">Stock</span>
+            </a>
+
+            <a href="/articles" class="nav-item @(IsActive("/articles") ? "active" : "")">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" x2="12" y1="22" y2="12"/></svg>
+                <span class="nav-label">Articles</span>
+            </a>
+
+            <div class="sidebar-section-title">Comptabilité</div>
+
+            <a href="/ventes" class="nav-item @(IsActive("/ventes") ? "active" : "")">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="2" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                <span class="nav-label">Ventes</span>
+            </a>
+
+            <a href="/achats" class="nav-item @(IsActive("/achats") ? "active" : "")">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/><path d="M22 7v3a2 2 0 0 1-2 2v0a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12v0a2 2 0 0 1-2-2V7"/></svg>
+                <span class="nav-label">Achats</span>
+            </a>
+
+            <a href="/tresorerie" class="nav-item @(IsActive("/tresorerie") ? "active" : "")">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></svg>
+                <span class="nav-label">Trésorerie</span>
+            </a>
+
+            <div class="sidebar-section-title">Référentiels</div>
+
+            <a href="/donnees-de-base" class="nav-item @(IsActive("/donnees-de-base") ? "active" : "")">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span class="nav-label">Données de base</span>
+            </a>
+
+            <div class="sidebar-section-title">Administration</div>
+
+            <a href="/utilisateurs" class="nav-item @(IsActive("/utilisateurs") ? "active" : "")">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><circle cx="19" cy="19" r="2"/><path d="M19 8v6"/><path d="M16 11h6"/></svg>
+                <span class="nav-label">Utilisateurs</span>
+            </a>
+
+            <a href="/parametres" class="nav-item @(IsActive("/parametres") ? "active" : "")">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span class="nav-label">Paramètres</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-wrapper @(sidebarCollapsed ? "sidebar-collapsed" : "")">
+        <!-- TOPBAR -->
+        <header class="topbar">
+            <button class="topbar-toggle" @onclick="ToggleSidebar" title="Toggle sidebar">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+            </button>
+
+            <div class="topbar-breadcrumb">
+                DentalManager <span>/</span> @GetPageTitle()
+            </div>
+
+            <div class="topbar-spacer"></div>
+
+            <div class="topbar-actions">
+                <button class="topbar-btn" title="Notifications">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+                    <span class="badge">3</span>
+                </button>
+
+                <button class="topbar-btn" title="Messages">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"/></svg>
+                    <span class="badge">2</span>
+                </button>
+            </div>
+
+            <div class="topbar-user" @onclick="ToggleUserMenu">
+                <div class="topbar-avatar">AD</div>
+                <div>
+                    <div class="topbar-user-name">Administrateur</div>
+                    <div class="topbar-user-role">Admin</div>
+                </div>
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--text-muted); margin-left: 4px;"><path d="m6 9 6 6 6-6"/></svg>
+            </div>
+        </header>
+
+        <!-- PAGE CONTENT -->
+        <main class="page-content">
+            @Body
+        </main>
+    </div>
 </div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toastContainer"></div>
+
+@code {
+    private bool sidebarCollapsed = false;
+    private bool userMenuOpen = false;
+
+    private void ToggleSidebar() => sidebarCollapsed = !sidebarCollapsed;
+    private void ToggleUserMenu() => userMenuOpen = !userMenuOpen;
+
+    private bool IsActive(string path)
+    {
+        var uri = Nav.Uri;
+        if (path == "/") return uri == Nav.BaseUri;
+        return uri.StartsWith(Nav.BaseUri + path.TrimStart('/'));
+    }
+
+    private string GetPageTitle()
+    {
+        var uri = Nav.Uri.Replace(Nav.BaseUri, "").Split('?')[0].TrimEnd('/');
+        return uri switch {
+            "" => "Tableau de bord",
+            "donnees-de-base" => "Données de base",
+            "donnees-de-base/clients" => "Clients",
+            "donnees-de-base/fournisseurs" => "Fournisseurs",
+            "donnees-de-base/articles" => "Articles",
+            "donnees-de-base/familles" => "Familles",
+            "donnees-de-base/unites" => "Unités",
+            "donnees-de-base/conditionnements" => "Conditionnements",
+            "donnees-de-base/devises" => "Devises",
+            "donnees-de-base/tva" => "TVA",
+            "donnees-de-base/exercices" => "Exercices",
+            "donnees-de-base/societe" => "Société",
+            "donnees-de-base/parametres" => "Paramètres",
+            "stock" => "Stock",
+            "articles" => "Articles",
+            "ventes" => "Ventes",
+            "achats" => "Achats",
+            "tresorerie" => "Trésorerie",
+            "utilisateurs" => "Utilisateurs",
+            "parametres" => "Paramètres",
+            _ => uri.Split('/')[0].Replace("-", " ").Split(' ').Select(w => w.Length > 0 ? char.ToUpper(w[0]) + w[1..] : "").Aggregate((a, b) => a + " " + b)
+        };
+    }
+}

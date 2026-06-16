@@ -1,0 +1,284 @@
+@using MediatR
+@using DentalManager.Application.Features.MasterData.Articles.DTOs
+@inject IMediator Mediator
+
+@if (Article != null) {
+    <div class="modal-overlay" @onclick="Close">
+        <div class="modal-box modal-xl" @onclick:stopPropagation>
+            <!-- Header -->
+            <div class="modal-header">
+                <div class="detail-header-info">
+                    <div>
+                        <h2 class="fw-bold mb-1">@Article.Name</h2>
+                        <div class="flex-row gap-2" style="gap:8px; flex-wrap:wrap;">
+                            <code class="article-code-lg">@Article.Code</code>
+                            @if (!string.IsNullOrEmpty(Article.Barcode)) {
+                                <span class="badge badge-gray">@Article.Barcode</span>
+                            }
+                            <span class="badge @(Article.IsActive ? "badge-green" : "badge-red")">
+                                @(Article.IsActive ? "Actif" : "Inactif")
+                            </span>
+                            @if (Article.RequiresPrescription) {
+                                <span class="badge badge-orange">Ordonnance requise</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="detail-header-actions">
+                    <button class="btn btn-ghost" @onclick="() => OnEdit.InvokeAsync()">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+                        Modifier
+                    </button>
+                    <button class="btn btn-ghost btn-icon" @onclick="Close">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body detail-body">
+
+                <!-- Info Grid -->
+                <div class="detail-grid">
+                    <div class="detail-section">
+                        <h4 class="detail-section-title">Informations générales</h4>
+                        <div class="detail-rows">
+                            <div class="detail-row">
+                                <span class="detail-label">Famille</span>
+                                <span class="detail-value">@Article.CategoryName</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Unité</span>
+                                <span class="detail-value">@Article.UnitName @if (!string.IsNullOrEmpty(Article.UnitSymbol)) { <span class="text-muted">(@Article.UnitSymbol)</span> }</span>
+                            </div>
+                            @if (!string.IsNullOrEmpty(Article.PackagingName)) {
+                                <div class="detail-row">
+                                    <span class="detail-label">Conditionnement</span>
+                                    <span class="detail-value">@Article.PackagingName @(Article.PackagingUnits.HasValue ? $"({Article.PackagingUnits} u.)" : "")</span>
+                                </div>
+                            }
+                            @if (!string.IsNullOrEmpty(Article.VatRateName)) {
+                                <div class="detail-row">
+                                    <span class="detail-label">TVA</span>
+                                    <span class="detail-value">@Article.VatRateName (@(Article.VatRateValue?.ToString("P0") ?? "—"))</span>
+                                </div>
+                            }
+                            @if (!string.IsNullOrEmpty(Article.Description)) {
+                                <div class="detail-row">
+                                    <span class="detail-label">Description</span>
+                                    <span class="detail-value">@Article.Description</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4 class="detail-section-title">Tarification</h4>
+                        <div class="detail-rows">
+                            <div class="detail-row">
+                                <span class="detail-label">Prix d'achat</span>
+                                <span class="detail-value text-muted">@Article.PurchasePrice.ToString("N2") DH HT</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Prix de vente</span>
+                                <span class="detail-value fw-bold">@Article.SellingPrice.ToString("N2") DH HT</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Marge</span>
+                                <span class="detail-value">
+                                    <span class="margin-badge @(Article.MarginPercent >= 30 ? "margin-good" : Article.MarginPercent >= 10 ? "margin-medium" : "margin-low")">
+                                        @Article.Margin.ToString("N2") DH (@Article.MarginPercent.ToString("N1")%)
+                                    </span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4 class="detail-section-title">Stock</h4>
+                        <div class="detail-rows">
+                            <div class="detail-row">
+                                <span class="detail-label">Stock actuel</span>
+                                <span class="detail-value">
+                                    <span class="stock-badge @(Article.CurrentStock <= 0 ? "stock-danger" : Article.CurrentStock <= Article.MinStockLevel ? "stock-warning" : Article.CurrentStock <= Article.ReorderLevel ? "stock-caution" : "stock-ok")">
+                                        @Article.CurrentStock
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Alerte réappro.</span>
+                                <span class="detail-value">@Article.ReorderLevel</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Min / Max</span>
+                                <span class="detail-value">@Article.MinStockLevel / @Article.MaxStockLevel</span>
+                            </div>
+                            @if (Article.Batches.Count > 0) {
+                                var nearestBatch = Article.Batches
+                                    .Where(b => !b.IsExpired)
+                                    .OrderBy(b => b.ExpirationDate)
+                                    .FirstOrDefault();
+                                @if (nearestBatch != null) {
+                                    <div class="detail-row">
+                                        <span class="detail-label">Prochaine péremption</span>
+                                        <span class="detail-value">
+                                            <span class="@(nearestBatch.DaysUntilExpiry <= 30 ? "text-danger fw-bold" : "text-warning")">
+                                                @nearestBatch.ExpirationDate.ToString("dd MMM yyyy")
+                                                (@nearestBatch.DaysUntilExpiry j.)
+                                            </span>
+                                        </span>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4 class="detail-section-title">Métadonnées</h4>
+                        <div class="detail-rows">
+                            <div class="detail-row">
+                                <span class="detail-label">Créé le</span>
+                                <span class="detail-value">@Article.CreatedAt.ToString("dd MMM yyyy HH:mm")</span>
+                            </div>
+                            @if (!string.IsNullOrEmpty(Article.CreatedBy)) {
+                                <div class="detail-row">
+                                    <span class="detail-label">Créé par</span>
+                                    <span class="detail-value">@Article.CreatedBy</span>
+                                </div>
+                            }
+                            @if (Article.ModifiedAt.HasValue) {
+                                <div class="detail-row">
+                                    <span class="detail-label">Modifié le</span>
+                                    <span class="detail-value">@Article.ModifiedAt.Value.ToString("dd MMM yyyy HH:mm")</span>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lots -->
+                @if (Article.Batches.Count > 0) {
+                    <div class="detail-section mt-4">
+                        <h4 class="detail-section-title">
+                            Lots en stock
+                            <span class="badge badge-gray">@Article.Batches.Count</span>
+                        </h4>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>N° Lot</th>
+                                        <th>Date fab.</th>
+                                        <th>Date péremption</th>
+                                        <th class="text-right">Qté</th>
+                                        <th class="text-right">Jours restants</th>
+                                        <th>Statut</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var b in Article.Batches) {
+                                        <tr class="@(b.IsExpired ? "row-expired" : b.IsExpiringSoon ? "row-warning" : "")">
+                                            <td><code>@b.LotNumber</code></td>
+                                            <td>@(b.ManufacturingDate?.ToString("dd/MM/yyyy") ?? "—")</td>
+                                            <td>@b.ExpirationDate.ToString("dd MMM yyyy")</td>
+                                            <td class="text-right fw-bold">@b.Quantity</td>
+                                            <td class="text-right">
+                                                @if (b.IsExpired) {
+                                                    <span class="badge badge-red">Expiré</span>
+                                                } else if (b.IsExpiringSoon) {
+                                                    <span class="badge badge-orange">@b.DaysUntilExpiry j.</span>
+                                                } else {
+                                                    <span>@b.DaysUntilExpiry j.</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (b.IsExpired) {
+                                                    <span class="badge badge-red">Expiré</span>
+                                                } else if (b.Quantity <= 0) {
+                                                    <span class="badge badge-gray">Vide</span>
+                                                } else {
+                                                    <span class="badge badge-green">OK</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                }
+
+                <!-- Recent Movements -->
+                @if (Article.RecentMovements.Count > 0) {
+                    <div class="detail-section mt-4">
+                        <h4 class="detail-section-title">
+                            Mouvements récents
+                            <span class="badge badge-gray">@Article.RecentMovements.Count</span>
+                        </h4>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Type</th>
+                                        <th class="text-right">Qté</th>
+                                        <th>Référence</th>
+                                        <th>Notes</th>
+                                        <th>Par</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var m in Article.RecentMovements) {
+                                        <tr>
+                                            <td>@m.Date.ToString("dd/MM/yyyy HH:mm")</td>
+                                            <td>
+                                                <span class="badge @GetMovementBadgeClass(m.MovementType)">@GetMovementLabel(m.MovementType)</span>
+                                            </td>
+                                            <td class="text-right @(m.Quantity >= 0 ? "text-success" : "text-danger")">
+                                                @(m.Quantity >= 0 ? "+" : "")@m.Quantity
+                                            </td>
+                                            <td>@(m.Reference ?? "—")</td>
+                                            <td>@(m.Notes ?? "—")</td>
+                                            <td>@(m.CreatedBy ?? "—")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public ArticleDetailDto? Article { get; set; }
+    [Parameter] public EventCallback OnClosed { get; set; }
+    [Parameter] public EventCallback OnEdit { get; set; }
+
+    private void Close() => OnClosed.InvokeAsync();
+
+    private string GetMovementBadgeClass(string type) => type switch {
+        "PurchaseReceipt" => "badge-green",
+        "Sale" => "badge-blue",
+        "Adjustment" => "badge-gray",
+        "Return" => "badge-orange",
+        "ReturnToSupplier" => "badge-red",
+        "Damaged" or "Expiry" => "badge-red",
+        _ => "badge-gray"
+    };
+
+    private string GetMovementLabel(string type) => type switch {
+        "PurchaseReceipt" => "Entrée",
+        "Sale" => "Vente",
+        "Adjustment" => "Ajustement",
+        "Transfer" => "Transfert",
+        "Return" => "Retour",
+        "ReturnToSupplier" => "Retour fourn.",
+        "Sample" => "Échantillon",
+        "Damaged" => "Endommagé",
+        "Expiry" => "Périmé",
+        _ => type
+    };
+}

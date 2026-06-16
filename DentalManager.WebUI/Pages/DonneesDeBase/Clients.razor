@@ -1,0 +1,75 @@
+@page "/donnees-de-base/clients"
+<div>
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Clients</h1>
+            <p class="page-subtitle">124 clients enregistrés</p>
+        </div>
+        <button class="btn btn-primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="M12 5v14"/></svg>
+            Nouveau client
+        </button>
+    </div>
+    <div class="card">
+        <div class="card-header">
+            <div class="search-bar" style="flex:1;max-width:360px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input class="form-control" type="text" placeholder="Rechercher par nom, code, téléphone..." />
+            </div>
+            <div style="display:flex;gap:8px;">
+                <select class="form-control form-select" style="width:auto;min-width:150px;"><option>Tous les types</option><option>Particulier</option><option>Société</option><option>Assurance</option></select>
+                <select class="form-control form-select" style="width:auto;min-width:130px;"><option>Tous</option><option>Actif</option><option>Inactif</option></select>
+            </div>
+        </div>
+        <div class="table-wrapper" style="border:none;">
+            <table class="data-table">
+                <thead><tr><th>Code</th><th>Client</th><th>Type</th><th>Téléphone</th><th>Total achats</th><th>Solde dû</th><th>Statut</th><th style="text-align:right;">Actions</th></tr></thead>
+                <tbody>
+                    @foreach (var c in clients) {
+                        <tr>
+                            <td style="font-family:monospace;font-weight:700;color:var(--primary);">@c.Code</td>
+                            <td>
+                                <div style="display:flex;align-items:center;gap:10px;">
+                                    <div class="avatar" style="background:var(--primary-light);color:var(--primary);">@c.Initials</div>
+                                    <div>
+                                        <div style="font-weight:600;">@c.FullName</div>
+                                        @if (c.Company != null) { <div style="font-size:11px;color:var(--text-muted);">@c.Company</div> }
+                                    </div>
+                                </div>
+                            </td>
+                            <td><span class="badge badge-@c.TypeColor">@c.Type</span></td>
+                            <td>@c.Phone</td>
+                            <td style="font-weight:700;">@c.Total.ToString("N2") DH</td>
+                            <td style="font-weight:700;color:@(c.Balance > 0 ? "var(--danger)" : "var(--success)");">@c.Balance.ToString("N2") DH</td>
+                            <td><span class="badge badge-@c.StatusColor">@(c.Active ? "Actif" : "Inactif")</span></td>
+                            <td>
+                                <div class="action-btns" style="justify-content:flex-end;">
+                                    <button class="btn btn-ghost btn-icon btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>
+                                    <button class="btn btn-ghost btn-icon btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div class="card-footer" style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:13px;color:var(--text-muted);">Affichage de 5 sur 124 clients</span>
+            <div class="pagination">
+                <button class="pagination-btn" disabled><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg></button>
+                <button class="pagination-btn active">1</button><button class="pagination-btn">2</button><button class="pagination-btn">3</button>
+                <button class="pagination-btn"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg></button>
+            </div>
+        </div>
+    </div>
+</div>
+@code {
+    private List<ClientRow> clients = new() {
+        new() { Code="CLI-00001", FullName="Ahmed Mansouri", Initials="AM", Type="Particulier", TypeColor="blue", Phone="06 12 34 56 78", Total=1240m, Balance=0, Active=true, StatusColor="green" },
+        new() { Code="CLI-00002", FullName="Fatima Benali", Initials="FB", Type="Particulier", TypeColor="blue", Phone="06 23 45 67 89", Total=890m, Balance=71.60m, Active=true, StatusColor="green" },
+        new() { Code="CLI-00003", FullName="Clinique Al Amal", Initials="CA", Type="Société", TypeColor="orange", Phone="05 22 33 44 55", Total=8400m, Balance=1200m, Active=true, StatusColor="green", Company="SARL Al Amal" },
+        new() { Code="CLI-00004", FullName="Sara Khelifi", Initials="SK", Type="Assurance", TypeColor="orange", Phone="06 34 56 78 90", Total=560m, Balance=0, Active=true, StatusColor="green" },
+        new() { Code="CLI-00005", FullName="Lyes Mehdaoui", Initials="LM", Type="Particulier", TypeColor="blue", Phone="06 45 67 89 01", Total=210m, Balance=0, Active=false, StatusColor="gray" },
+    };
+    class ClientRow { public string Code=""; public string FullName=""; public string Initials=""; public string Type=""; public string TypeColor=""; public string Phone=""; public decimal Total; public decimal Balance; public bool Active; public string StatusColor=""; public string? Company; }
+}

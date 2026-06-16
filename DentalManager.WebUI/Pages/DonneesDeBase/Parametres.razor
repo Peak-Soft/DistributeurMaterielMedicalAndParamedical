@@ -1,0 +1,96 @@
+@page "/donnees-de-base/parametres"
+<div>
+    <div class="page-header">
+        <div><h1 class="page-title">Paramètres système</h1><p class="page-subtitle">Configuration avancée et paramètres de base</p></div>
+    </div>
+    <div class="grid-2">
+        <div class="card">
+            <div class="card-header"><div class="card-title">📄 Facturation</div></div>
+            <div class="card-body">
+                @foreach (var s in settings_facturation) {
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);">
+                        <div><div style="font-weight:600;font-size:13px;">@s.Key</div><div style="font-size:12px;color:var(--text-muted);">@s.Description</div></div>
+                        @if (s.IsReadOnly) {
+                            <span class="badge badge-gray">@s.Value</span>
+                        } else {
+                            <input class="form-control" type="text" value="@s.Value" style="width:160px;" />
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header"><div class="card-title">📦 Stock</div></div>
+            <div class="card-body">
+                @foreach (var s in settings_stock) {
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);">
+                        <div><div style="font-weight:600;font-size:13px;">@s.Key</div><div style="font-size:12px;color:var(--text-muted);">@s.Description</div></div>
+                        @if (s.IsReadOnly) {
+                            <span class="badge badge-gray">@s.Value</span>
+                        } else {
+                            <input class="form-control" type="text" value="@s.Value" style="width:160px;" />
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header"><div class="card-title">🏥 Cabinet</div></div>
+            <div class="card-body">
+                @foreach (var s in settings_cabinet) {
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);">
+                        <div><div style="font-weight:600;font-size:13px;">@s.Key</div><div style="font-size:12px;color:var(--text-muted);">@s.Description</div></div>
+                        @if (s.IsReadOnly) {
+                            <span class="badge badge-gray">@s.Value</span>
+                        } else {
+                            <input class="form-control" type="text" value="@s.Value" style="width:160px;" />
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header"><div class="card-title">🔔 Notifications</div></div>
+            <div class="card-body">
+                @foreach (var s in settings_notif) {
+                    <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);">
+                        <div><div style="font-weight:600;font-size:13px;">@s.Key</div><div style="font-size:12px;color:var(--text-muted);">@s.Description</div></div>
+                        <div style="display:flex;align-items:center;gap:8px;">
+                            <span class="badge badge-@s.StatusColor">@(s.Enabled ? "Activé" : "Désactivé")</span>
+                            <button class="btn btn-ghost btn-icon btn-sm"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;margin-top:20px;"><button class="btn btn-primary"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>Enregistrer les paramètres</button></div>
+</div>
+@code {
+    private List<SettingRow> settings_facturation = new() {
+        new() { Key="Préfixe facture", Value="INV", Description="Préfixe utilisé pour les numéros de facture" },
+        new() { Key="Préfixe avoir", Value="AVR", Description="Préfixe utilisé pour les avoirs" },
+        new() { Key="TVA par défaut", Value="20%", Description="Taux de TVA appliqué par défaut" },
+        new() { Key="Compteur facture", Value="00042", Description="Prochain numéro de facture (lecture seule)", IsReadOnly=true },
+    };
+    private List<SettingRow> settings_stock = new() {
+        new() { Key="Alerte stock bas (%)", Value="30", Description="Seuil d'alerte en % du stock minimum" },
+        new() { Key="Réappro auto", Value="Non", Description="Générer commande automatiquement" },
+        new() { Key="Gestion lot", Value="Oui", Description="Activer la gestion par lots" },
+        new() { Key="Gestion Péremption", Value="Oui", Description="Alertes de péremption actives" },
+    };
+    private List<SettingRow> settings_cabinet = new() {
+        new() { Key="Nom cabinet", Value="Cabinet Dentaire Amrani", Description="Nom affiché sur les documents" },
+        new() { Key="Devise", Value="MAD", Description="Code devise par défaut", IsReadOnly=true },
+        new() { Key="Langue", Value="Français", Description="Langue de l'interface" },
+        new() { Key="Format date", Value="dd/MM/yyyy", Description="Format d'affichage des dates" },
+    };
+    private List<SettingRowNotif> settings_notif = new() {
+        new() { Key="Rupture stock", Description="Alerte quand un article est en rupture", Enabled=true, StatusColor="green" },
+        new() { Key="Stock bas", Description="Alerte quand le stock atteint le minimum", Enabled=true, StatusColor="green" },
+        new() { Key="Péremption", Description="Alerte 30 jours avant péremption", Enabled=true, StatusColor="green" },
+        new() { Key="Impayé", Description="Notification pour factures impayées", Enabled=false, StatusColor="gray" },
+    };
+    class SettingRow { public string Key=""; public string Value=""; public string Description=""; public bool IsReadOnly; }
+    class SettingRowNotif { public string Key=""; public string Description=""; public bool Enabled; public string StatusColor; }
+}
